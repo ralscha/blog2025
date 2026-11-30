@@ -2,11 +2,11 @@
   "name": "frpdemo",
   "main": "index.ts",
   "devDependencies": {
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "typescript": "6.0.3"
   },
   "dependencies": {
     "@pulumi/hcloud": "1.43.4",
-    "@pulumi/pulumi": "3.277.0"
+    "@pulumi/pulumi": "3.278.0"
   }
 }
