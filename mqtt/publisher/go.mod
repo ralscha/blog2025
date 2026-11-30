@@ -3,7 +3,7 @@ module publisherexamples
 go 1.27.4
 
 require (
-	github.com/eclipse/paho.mqtt.golang v1.5.1
+	github.com/eclipse/paho.mqtt.golang v1.5.2
 	google.golang.org/protobuf v1.36.12
 )
 
