@@ -16,7 +16,7 @@
 
   <properties>
     <java.version>25</java.version>
-    <grpc.version>1.85.1</grpc.version>
+    <grpc.version>1.86.0</grpc.version>
     <protobuf-java.version>4.33.4</protobuf-java.version>
   </properties>
 
@@ -81,7 +81,7 @@
       <plugin>
         <groupId>io.github.ascopes</groupId>
         <artifactId>protobuf-maven-plugin</artifactId>
-        <version>5.1.12</version>
+        <version>5.1.13</version>
         <configuration>
           <protoc>${protobuf-java.version}</protoc>
           <sourceDirectories>
