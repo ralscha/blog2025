@@ -18,7 +18,7 @@
   <properties>
     <java.version>25</java.version>
     <spring-ai.version>2.1.0</spring-ai.version>
-    <mcp-sdk.version>2.2.0</mcp-sdk.version>
+    <mcp-sdk.version>2.2.1</mcp-sdk.version>
     <graal.version>25.6.5.1</graal.version>
     <tool-search-tool.version>2.1.0</tool-search-tool.version>
   </properties>
