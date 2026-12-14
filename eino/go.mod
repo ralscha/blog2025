@@ -6,7 +6,7 @@ require (
 	github.com/cloudwego/eino v0.9.23
 	github.com/cloudwego/eino-ext/components/model/openai v0.1.13
 	github.com/cloudwego/eino-ext/components/tool/mcp v0.0.9
-	github.com/mark3labs/mcp-go v1.7.0
+	github.com/mark3labs/mcp-go v1.8.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 

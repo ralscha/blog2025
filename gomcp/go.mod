@@ -4,8 +4,8 @@ go 1.27.4
 
 require (
 	github.com/joho/godotenv v1.5.1
-	github.com/modelcontextprotocol/go-sdk v1.9.0
-	google.golang.org/genai v1.80.0
+	github.com/modelcontextprotocol/go-sdk v1.9.1
+	google.golang.org/genai v1.82.0
 )
 
 require (
