@@ -2,16 +2,16 @@
   <button
     type="button"
     (click)="setLang('en')"
-    [disabled]="activeLang === 'en'">
+    [disabled]="activeLang() === 'en'">
     EN
   </button>
   <button
     type="button"
     (click)="setLang('de')"
-    [disabled]="activeLang === 'de'">
+    [disabled]="activeLang() === 'de'">
     DE
   </button>
-  <span class="sr-only">Current: {{ activeLang | uppercase }}</span>
+  <span class="sr-only">Current: {{ activeLang() | uppercase }}</span>
 </div>
 
 <section class="demo-controls" aria-labelledby="demo-controls-title">
@@ -115,7 +115,7 @@
 
 <p transloco="listIntro"></p>
 <ul>
-  @for (item of items; track item) {
+  @for (item of items(); track item) {
     <li>{{ $index + 1 }} — {{ item }}</li>
   }
 </ul>

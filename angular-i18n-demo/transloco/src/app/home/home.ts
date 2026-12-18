@@ -1,4 +1,5 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { UpperCasePipe } from '@angular/common';
 import {
   translateObjectSignal,
@@ -40,32 +41,34 @@ export class Home {
   today = new Date();
   price = 1234.56;
   percent = 0.42;
-  items: Array<string> = [];
-  activeLang = this.translocoService.getActiveLang() || 'en';
+  readonly items = signal<string[]>([]);
+  readonly activeLang = toSignal(this.translocoService.langChanges$, {
+    initialValue: this.translocoService.getActiveLang() || 'en'
+  });
 
   constructor() {
     this.translocoService
       .selectTranslate('homeTitle')
+      .pipe(takeUntilDestroyed())
       .subscribe(translation => console.log('Home title:', translation));
 
     this.translocoService
       .selectTranslate('greeting', { name: this.name })
+      .pipe(takeUntilDestroyed())
       .subscribe(translation => console.log('Greeting:', translation));
 
     this.translocoService
       .selectTranslateObject('fruits')
+      .pipe(takeUntilDestroyed())
       .subscribe(translations => {
-        this.items = [
+        this.items.set([
           translations.apples,
           translations.bananas,
           translations.cherries
-        ];
+        ]);
       });
 
-    this.translocoService.langChanges$.subscribe(lang => {
-      this.activeLang = lang;
-      this.syncLocale(lang);
-    });
+    effect(() => this.syncLocale(this.activeLang()));
 
     const home = translateSignal('homeTitle');
     const greeting = translateSignal('greeting', { name: this.name });
@@ -84,33 +87,33 @@ export class Home {
     console.log('Sync Greeting:', g);
     console.log('Sync Fruits:', f?.['apples']);
 
-    this.translocoService.events$.subscribe((event: TranslocoEvents) => {
-      console.log('Event received:', event);
-      switch (event.type) {
-        case 'langChanged':
-          console.log('Language changed to:', event.payload);
-          break;
-        case 'translationLoadFailure':
-          console.log('Translation changed for:', event.payload);
-          break;
-        case 'translationLoadSuccess':
-          console.log('Translation loaded for:', event.payload);
-          const ht2 = this.translocoService.translate('homeTitle');
-          console.log('Sync Home title after load:', ht2);
-          break;
-        default:
-          console.warn('Unhandled event:', event);
-      }
-    });
+    this.translocoService.events$
+      .pipe(takeUntilDestroyed())
+      .subscribe((event: TranslocoEvents) => {
+        console.log('Event received:', event);
+        switch (event.type) {
+          case 'langChanged':
+            console.log('Language changed to:', event.payload);
+            break;
+          case 'translationLoadFailure':
+            console.log('Translation changed for:', event.payload);
+            break;
+          case 'translationLoadSuccess':
+            console.log('Translation loaded for:', event.payload);
+            const ht2 = this.translocoService.translate('homeTitle');
+            console.log('Sync Home title after load:', ht2);
+            break;
+          default:
+            console.warn('Unhandled event:', event);
+        }
+      });
 
     const availableLangs = this.translocoService.getAvailableLangs();
     console.log(availableLangs);
-
-    this.syncLocale(this.activeLang);
   }
 
   setLang(lang: 'en' | 'de') {
-    if (lang === this.activeLang) {
+    if (lang === this.activeLang()) {
       return;
     }
     this.translocoService.setActiveLang(lang);
