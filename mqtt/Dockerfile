@@ -1,4 +1,4 @@
-FROM golang:1.27-alpine
+FROM golang:1.27.5-alpine3.25
 RUN apk add --no-cache protobuf protobuf-dev
 RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
 WORKDIR /app

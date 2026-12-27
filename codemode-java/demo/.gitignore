@@ -1,5 +1,8 @@
 /target/
-/.mvn/
+/.mvn/*
+!/.mvn/wrapper/
+/.mvn/wrapper/*
+!/.mvn/wrapper/maven-wrapper.properties
 /.idea/
 /.vscode/
 *.iml

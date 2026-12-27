@@ -1,6 +1,6 @@
-FROM golang:1.27.3
+FROM golang:1.27.5
 
-RUN go install github.com/sqlc-dev/sqlc/cmd/sqlc@v1.30.0
+RUN go install github.com/sqlc-dev/sqlc/cmd/sqlc@v1.32.0
 
 WORKDIR /src/
 

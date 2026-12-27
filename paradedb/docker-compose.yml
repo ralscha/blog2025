@@ -1,6 +1,6 @@
 services:
   db:
-    image: paradedb/paradedb:latest-pg18
+    image: paradedb/paradedb:latest-pg19
     container_name: paradedb-demo-db
     environment:
       POSTGRES_USER: postgres

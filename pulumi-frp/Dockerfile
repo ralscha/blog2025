@@ -5,10 +5,10 @@ RUN apt-get update && apt-get install -y \
     python3 \
     && rm -rf /var/lib/apt/lists/*
 
-RUN wget https://github.com/fatedier/frp/releases/download/v0.67.0/frp_0.67.0_linux_amd64.tar.gz \
-    && tar -xzf frp_0.67.0_linux_amd64.tar.gz \
-    && mv frp_0.67.0_linux_amd64/frpc /usr/local/bin/ \
-    && rm -rf frp_0.67.0_linux_amd64*
+RUN wget https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_amd64.tar.gz \
+    && tar -xzf frp_0.72.1_linux_amd64.tar.gz \
+    && mv frp_0.72.1_linux_amd64/frpc /usr/local/bin/ \
+    && rm -rf frp_0.72.1_linux_amd64*
 
 RUN mkdir /www && echo "<html><body><h1>Hello from frp client!</h1></body></html>" > /www/index.html
 
