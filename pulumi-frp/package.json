@@ -3,7 +3,7 @@
   "main": "index.ts",
   "devDependencies": {
     "@types/node": "26.6.12",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   },
   "dependencies": {
     "@pulumi/hcloud": "1.45.0",
